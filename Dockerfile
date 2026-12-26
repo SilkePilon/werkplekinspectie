@@ -3,7 +3,7 @@
 # No secrets or build arguments: all settings come from env at runtime.
 
 # 1. Install all dependencies exactly as in the lockfile.
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS deps
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -14,7 +14,7 @@ COPY . .
 RUN npm run build && npm prune --omit=dev --no-audit --no-fund
 
 # 3. Runtime: only the build output and the production dependencies.
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runtime
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS runtime
 LABEL org.opencontainers.image.title="werkplekinspectie" \
       org.opencontainers.image.description="Werkplekinspectie Arbo en Milieu als PWA: invullen op de telefoon, als PDF per mail versturen." \
       org.opencontainers.image.source="https://github.com/SilkePilon/werkplekinspectie" \
